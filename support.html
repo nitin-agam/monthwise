@@ -4,70 +4,160 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support · Monthwise</title>
-<meta name="description" content="Get help with Monthwise: contact support and answers to common questions.">
+<meta name="description" content="Answers to common questions about Monthwise, and how to contact support.">
 <meta property="og:title" content="Support · Monthwise">
-<meta property="og:description" content="Get help with Monthwise: contact support and answers to common questions.">
+<meta property="og:description" content="Answers to common questions about Monthwise, and how to contact support.">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#5856D6">
 <!-- After launch, uncomment for the Safari app banner: <meta name="apple-itunes-app" content="app-id=6841328059"> -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="apple-touch-icon" href="images/app-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#FBFBFE}
-a{color:#4B48D0}a:hover{color:#2F2CA8}
-.mw-nav a{color:#3A3950;text-decoration:none;font-weight:500}.mw-nav a:hover{color:#4B48D0}
-.mw-doc h2{margin:40px 0 12px;font-size:22px;letter-spacing:-0.01em}
-.mw-doc p,.mw-doc li{font-size:17px;line-height:1.7;color:#3A3950}
-.mw-doc p{margin:0 0 14px}.mw-doc ul{margin:0 0 14px;padding-left:22px}
+body{margin:0;background:#F6F6FB}
+a{color:#4B49C8;text-decoration:none}a:hover{color:#2F2DA0}
+.wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+.h{font-family:'Plus Jakarta Sans',sans-serif}
+.eyebrow{margin:0 0 14px;color:#5856D6;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.navlink{color:#4A4966;padding:8px 12px;border-radius:10px;transition:background .2s,color .2s}
+.navlink:hover{background:rgba(88,86,214,.08);color:#15142B}
+.navlink.on{background:#ECEBFF;color:#3F3DB8;font-weight:600}
+@keyframes rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-16px)}}
+@keyframes floatB{50%{transform:translateY(12px) rotate(6deg)}}
+.in{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}
+.fl{animation:float 7s ease-in-out infinite}.fl2{animation:floatB 8s ease-in-out infinite}
+.card{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}.card:hover{transform:translateY(-5px);box-shadow:0 24px 60px -24px rgba(60,58,170,.35)}
+.btn{transition:transform .25s,box-shadow .25s}.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(88,86,214,.7)}
+.tile{background:rgba(255,255,255,.78);backdrop-filter:blur(8px);border:1px solid rgba(88,86,214,.12);border-radius:22px;padding:22px}
+.tile b{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;color:#15142B;margin:14px 0 6px}
+.tile span.t{font-size:16px;line-height:1.55;color:#4A4966}
+.ic{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;align-items:start}
+.toc{position:sticky;top:96px;font-size:15px}
+.toc p{margin:0 0 12px;font-weight:600;color:#15142B;font-family:'Plus Jakarta Sans',sans-serif}
+.toc a{display:flex;gap:10px;padding:7px 12px;border-radius:10px;color:#4A4966;transition:background .2s,color .2s}
+.toc a:hover{background:#FFFFFF;color:#3F3DB8}
+.toc a span{color:#A3A2BC;font-variant-numeric:tabular-nums}
+.doc{background:#FFFFFF;border-radius:28px;padding:clamp(28px,5vw,56px);border:1px solid rgba(21,20,43,.05);box-shadow:0 30px 80px -50px rgba(60,58,170,.35)}
+.doc section{scroll-margin-top:96px;padding:0 0 36px;margin:0 0 36px;border-bottom:1px solid rgba(21,20,43,.07)}
+.doc section:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.doc .n{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:28px;padding:0 8px;border-radius:9px;background:#ECEBFF;color:#5856D6;font-weight:700;font-size:13px;margin-bottom:14px;font-family:'Plus Jakarta Sans',sans-serif}
+.doc h2{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:26px;letter-spacing:-0.02em;margin:0 0 14px;color:#15142B}
+.doc p,.doc li{font-size:18px;line-height:1.75;color:#3D3C58}
+.doc p{margin:0 0 12px}.doc p:last-child{margin-bottom:0}
+.doc ul{padding:0;margin:8px 0 0;list-style:none}
+.doc li{position:relative;padding-left:30px;margin:10px 0}
+.doc li:before{content:"";position:absolute;left:4px;top:11px;width:10px;height:10px;border-radius:50%;background:#5856D6;box-shadow:0 0 0 4px #ECEBFF}
+.doc a{border-bottom:1px solid rgba(75,73,200,.3)}
+.faq details{background:#FFFFFF;border:1px solid rgba(21,20,43,.07);border-radius:20px;margin:0 0 12px;transition:box-shadow .3s ease,border-color .3s ease}
+.faq details:hover{box-shadow:0 12px 34px -18px rgba(60,58,170,.35)}
+.faq details[open]{border-color:rgba(88,86,214,.35);box-shadow:0 18px 44px -20px rgba(88,86,214,.35)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:19px;color:#15142B}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:0 0 34px;height:34px;border-radius:11px;background:#ECEBFF;color:#5856D6;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:600;transition:transform .3s ease,background .3s,color .3s}
+.faq details[open] summary::after{transform:rotate(45deg);background:#5856D6;color:#FFFFFF}
+.faq details p{margin:0;padding:0 24px 24px;font-size:18px;line-height:1.75;color:#3D3C58}
+.faq h3{scroll-margin-top:96px}
+.topic{display:block;background:#FFFFFF;border:1px solid rgba(21,20,43,.06);border-radius:22px;padding:24px;color:#15142B}
+.topic:hover{color:#15142B}
+@media (max-width:900px){.layout{grid-template-columns:1fr}.toc{position:static}}
+@supports (animation-timeline: view()){.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 24%}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #14132B; background: #FBFBFE">
-
-<header style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #14132B">
-<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#5856D6"></rect><rect x="9" y="11" width="18" height="16" rx="4" fill="#FFFFFF"></rect><rect x="12.5" y="8" width="2.5" height="5" rx="1.25" fill="#C9C7FF"></rect><rect x="21" y="8" width="2.5" height="5" rx="1.25" fill="#C9C7FF"></rect><rect x="12" y="17" width="4" height="4" rx="1" fill="#5856D6"></rect><rect x="17" y="17" width="4" height="4" rx="1" fill="#5856D6"></rect><rect x="22" y="17" width="2.5" height="4" rx="1" fill="#D4D3F7"></rect></svg>
-<span style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 700; font-size: 20px">Monthwise</span>
+<div style="font-family: Inter, system-ui, sans-serif; color: #15142B; background: #F6F6FB; font-size: 18px; overflow: hidden">
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(246,246,251,.82); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(21,20,43,.06)">
+<nav class="wrap" style="padding-top: 14px; padding-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; color: #15142B">
+<img src="images/app-icon.png" alt="" style="width: 36px; height: 36px; border-radius: 9px">
+<span class="h" style="font-weight: 800; font-size: 20px; letter-spacing: -0.01em">Monthwise</span>
 </a>
-<nav class="mw-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px">
-<a href="index.html">Home</a>
-<a href="privacy.html">Privacy</a>
-<a href="terms.html">Terms</a>
+<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 15px; font-weight: 500">
+<a class="navlink" href="index.html">Home</a><a class="navlink" href="privacy.html">Privacy</a><a class="navlink" href="terms.html">Terms</a><a class="navlink on" href="support.html">Support</a>
+<a class="btn" href="https://apps.apple.com/app/id6841328059" style="margin-left: 10px; background: #5856D6; color: #FFFFFF; padding: 11px 18px; border-radius: 12px; font-weight: 600">Download</a>
+</div>
 </nav>
 </header>
-
-<main class="mw-doc" style="max-width: 760px; margin: 0 auto; padding: 64px 24px 100px">
-<h1 style="margin: 0 0 16px; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 800; font-size: clamp(40px, 5vw, 60px); line-height: 1.05; letter-spacing: -0.03em">How can we help?</h1>
-<p>Monthwise is made by one independent developer, and every email is read by a person.</p>
-
-<div style="background: #5856D6; color: #FFFFFF; border-radius: 28px; padding: 32px; margin: 32px 0 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
-<div style="display: flex; flex-direction: column; gap: 6px">
-<p style="margin: 0; font-size: 20px; font-weight: 700; color: #FFFFFF">Email support</p>
-<p style="margin: 0; font-size: 15px; color: #E6E5FB">Include your iPhone model and iOS version. We usually reply within 2 business days.</p>
+<section style="position: relative; overflow: hidden; background: radial-gradient(900px 420px at 85% -10%, rgba(88,86,214,.22), rgba(88,86,214,0) 70%), radial-gradient(700px 360px at 0% 110%, rgba(61,214,140,.14), rgba(61,214,140,0) 70%), linear-gradient(180deg, #EEEDFF 0%, #F6F6FB 100%); border-bottom: 1px solid rgba(21,20,43,.05)">
+<div class="fl" aria-hidden="true" style="position: absolute; right: 8%; top: 70px; width: 120px; height: 120px; border-radius: 36px; background: linear-gradient(135deg, #5856D6, #8A88F0); opacity: .9; transform: rotate(12deg); box-shadow: 0 30px 60px -20px rgba(88,86,214,.6)"></div>
+<div class="fl2" aria-hidden="true" style="position: absolute; right: 18%; top: 220px; width: 64px; height: 64px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 20px 40px -16px rgba(60,58,170,.45)"></div>
+<div class="fl" aria-hidden="true" style="position: absolute; right: 4%; top: 260px; width: 40px; height: 40px; border-radius: 12px; background: #3DD68C; opacity: .55; animation-delay: -3s"></div>
+<div class="wrap" style="position: relative; padding-top: 72px; padding-bottom: 80px">
+<p class="in" style="margin: 0 0 22px; font-size: 14px; color: #6B6A85"><a href="index.html" style="color: #6B6A85">Home</a> <span aria-hidden="true" style="margin: 0 6px">/</span> <span style="color: #15142B; font-weight: 500">Support</span></p>
+<p class="eyebrow in">Support</p>
+<h1 class="h in d1" style="font-weight: 800; font-size: clamp(44px, 6vw, 72px); letter-spacing: -0.04em; line-height: 1.02; margin: 0 0 20px; max-width: 780px">How can we help?</h1>
+<p class="in d2" style="margin: 0 0 28px; max-width: 680px; font-size: 21px; line-height: 1.6; color: #4A4966">Quick answers to common questions, and a real person on email when you need one.</p>
+<div class="in d2" style="display: flex; flex-wrap: wrap; gap: 10px"><span style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.8); border: 1px solid rgba(88,86,214,.14); padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; color: #3D3C58">Replies by email</span><span style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.8); border: 1px solid rgba(88,86,214,.14); padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; color: #3D3C58">iPhone · iOS 26 or later</span></div>
+<div class="in d3" style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; max-width: 1000px">
+<a class="btn" href="mailto:monthwise.support@gmail.com" style="display: flex; align-items: center; gap: 18px; background: #5856D6; color: #FFFFFF; border-radius: 24px; padding: 24px 26px; box-shadow: 0 20px 44px -18px rgba(88,86,214,.7)">
+<span class="ic" style="flex: 0 0 52px; width: 52px; height: 52px; border-radius: 16px; background: rgba(255,255,255,.16)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; color: rgba(255,255,255,.82)">Email support</span><span class="h" style="display: block; font-weight: 800; font-size: 19px; overflow-wrap: anywhere">monthwise.support@gmail.com</span></span>
+<span aria-hidden="true" style="font-size: 22px">→</span>
+</a>
+<div class="tile" style="display: flex; align-items: center; gap: 18px; padding: 24px 26px">
+<span class="ic" style="flex: 0 0 52px; width: 52px; height: 52px; border-radius: 16px; background: #ECEBFF"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5856D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg></span>
+<span style="font-size: 16px; line-height: 1.55; color: #4A4966"><b class="h" style="display: block; margin: 0 0 2px; font-size: 18px; color: #15142B">From the app</b>Settings › Send feedback, Report a bug or Request a feature.</span>
 </div>
-<a href="mailto:monthwise.support@gmail.com" style="background: #FFFFFF; color: #3E3BB6; text-decoration: none; font-weight: 600; padding: 14px 22px; border-radius: 14px; min-height: 44px; box-sizing: border-box">monthwise.support@gmail.com</a>
 </div>
-
-<h2>Frequently asked questions</h2>
-<div style="display: flex; flex-direction: column; gap: 12px">
-<details style="background: #FFFFFF; border: 1px solid #ECEBF5; border-radius: 18px; padding: 20px 24px"><summary style="font-weight: 600; font-size: 17px; cursor: pointer">How do I move my data to a new iPhone?</summary><p style="margin: 12px 0 0">Go to Settings › Export data › Backup file on your old iPhone and save the file. On the new iPhone, open Monthwise and choose Restore from backup.</p></details>
-<details style="background: #FFFFFF; border: 1px solid #ECEBF5; border-radius: 18px; padding: 20px 24px"><summary style="font-weight: 600; font-size: 17px; cursor: pointer">Does Monthwise sync with iCloud?</summary><p style="margin: 12px 0 0">Not yet. Your data stays on your iPhone. To keep a copy, export a backup file from Settings.</p></details>
-<details style="background: #FFFFFF; border: 1px solid #ECEBF5; border-radius: 18px; padding: 20px 24px"><summary style="font-weight: 600; font-size: 17px; cursor: pointer">How do I cancel Premium?</summary><p style="margin: 12px 0 0">Open the Settings app on your iPhone, tap your name, then Subscriptions › Monthwise. You can also get there from Settings › Manage subscription in Monthwise. You keep Premium until the end of the period you paid for.</p></details>
-<details style="background: #FFFFFF; border: 1px solid #ECEBF5; border-radius: 18px; padding: 20px 24px"><summary style="font-weight: 600; font-size: 17px; cursor: pointer">I reinstalled the app. How do I get Premium back?</summary><p style="margin: 12px 0 0">In Monthwise, go to Settings › Restore purchases while signed in with the same Apple Account you used to subscribe.</p></details>
-<details style="background: #FFFFFF; border: 1px solid #ECEBF5; border-radius: 18px; padding: 20px 24px"><summary style="font-weight: 600; font-size: 17px; cursor: pointer">What happens if I change my currency?</summary><p style="margin: 12px 0 0">Only the symbol changes. Monthwise doesn't convert amounts, so ₹500 will show as $500.</p></details>
-<details style="background: #FFFFFF; border: 1px solid #ECEBF5; border-radius: 18px; padding: 20px 24px"><summary style="font-weight: 600; font-size: 17px; cursor: pointer">How do I get a refund?</summary><p style="margin: 12px 0 0">Purchases are handled by Apple, so refunds are too. Request one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p></details>
 </div>
-</main>
+</section>
+<div class="wrap" style="padding-top: 72px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px"><a class="topic card rv" href="#data"><div class="ic" style="background:#E5F6EC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div><b class="h" style="display: block; font-size: 18px; margin: 16px 0 4px">Your data and backups</b><span style="font-size: 15px; color: #6B6A85">5 answers</span></a><a class="topic card rv" href="#currency"><div class="ic" style="background:#ECEBFF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5856D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></div><b class="h" style="display: block; font-size: 18px; margin: 16px 0 4px">Currency and budget</b><span style="font-size: 15px; color: #6B6A85">2 answers</span></a><a class="topic card rv" href="#premium"><div class="ic" style="background:#FFF1E3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C26A12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></div><b class="h" style="display: block; font-size: 18px; margin: 16px 0 4px">Premium</b><span style="font-size: 15px; color: #6B6A85">3 answers</span></a><a class="topic card rv" href="#lock"><div class="ic" style="background:#E6F0FB"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F6FC2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><b class="h" style="display: block; font-size: 18px; margin: 16px 0 4px">App lock and reminders</b><span style="font-size: 15px; color: #6B6A85">2 answers</span></a></div>
+</div>
+<section class="wrap faq" style="padding-top: 72px; padding-bottom: 72px; max-width: 880px">
+<h2 class="h rv" style="font-weight: 800; font-size: clamp(30px, 3.6vw, 42px); letter-spacing: -0.03em; margin: 0 0 36px">Frequently asked questions</h2>
+<h3 id="data" class="h rv" style="display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; margin: 0 0 18px"><span class="ic" style="background:#E5F6EC; width: 36px; height: 36px; border-radius: 11px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>Your data and backups</h3>
+<details class="rv"><summary>Where is my data stored?</summary><p>Only on your iPhone, inside the app. There is no account and no server, so we never see your expenses, budgets or notes. Like other app data, it can be included in your own iPhone backups.</p></details>
+<details class="rv"><summary>How do I back up my data?</summary><p>In the app, go to Settings › Export data › Export backup, then save the file to Files or anywhere you like. Backups are free for everyone.</p></details>
+<details class="rv"><summary>How do I move my data to a new iPhone?</summary><p>Make a backup file on your old iPhone and save it somewhere you can reach from the new one, such as Files. On the new iPhone, choose to restore from a backup when you set up Monthwise, or go to Settings › Restore from backup later, and pick that file.</p></details>
+<details class="rv"><summary>How do I export to CSV?</summary><p>CSV export is part of Premium. Go to Settings › Export data › Export CSV. The app creates a CSV file of your entries that you can open in Numbers, Excel or Google Sheets.</p></details>
+<details class="rv"><summary>How do I erase all my data?</summary><p>In the app, go to Settings › Erase all data. This removes everything from your iPhone and can't be undone, so make a backup first if you might want it later.</p></details>
+<h3 id="currency" class="h rv" style="display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; margin: 48px 0 18px"><span class="ic" style="background:#ECEBFF; width: 36px; height: 36px; border-radius: 11px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5856D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span>Currency and budget</h3>
+<details class="rv"><summary>Which currencies are supported?</summary><p>Twelve: INR, USD, EUR, GBP, CAD, AUD, NZD, SGD, AED, ZAR, HKD and PHP. Amounts use the number format of the currency you pick, for example ₹1,24,500 or $124,500.</p></details>
+<details class="rv"><summary>Can I change my currency?</summary><p>Yes, in Settings › Currency. Changing it only changes the label on your amounts: there is no conversion and no exchange rate, so 500 stays 500.</p></details>
+<h3 id="premium" class="h rv" style="display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; margin: 48px 0 18px"><span class="ic" style="background:#FFF1E3; width: 36px; height: 36px; border-radius: 11px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C26A12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>Premium</h3>
+<details class="rv"><summary>What does Premium add?</summary><p>Every month of history and search, unlimited custom categories, deeper Insights (spending calendar, patterns, comparisons, payment methods and a 6-month trend), budget history and CSV export. The free plan shows this month and last month, with up to 3 custom categories.</p></details>
+<details class="rv"><summary>How do I cancel or manage Premium?</summary><p>Subscriptions are handled by Apple. Open your iPhone's Settings › your name › Subscriptions › Monthwise, or tap Manage subscription in the app's Settings. Cancel at least 24 hours before the renewal or trial end date to avoid being charged. Deleting the app doesn't cancel it.</p></details>
+<details class="rv"><summary>I bought Premium but it isn't showing.</summary><p>Make sure you are signed in with the same Apple Account you bought with, then go to Settings › Restore purchases in the app.</p></details>
+<h3 id="lock" class="h rv" style="display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; margin: 48px 0 18px"><span class="ic" style="background:#E6F0FB; width: 36px; height: 36px; border-radius: 11px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F6FC2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>App lock and reminders</h3>
+<details class="rv"><summary>How does App lock work?</summary><p>Turn on App lock in Settings and Monthwise will ask for Face ID, Touch ID or your passcode when it opens. If Face ID doesn't appear, check iPhone Settings › Face ID &amp; Passcode › Other Apps.</p></details>
+<details class="rv"><summary>My daily reminder isn't showing up.</summary><p>Check that notifications are allowed for Monthwise in iPhone Settings › Notifications, and that a Focus isn't hiding them. Then set the reminder time again in Settings › Daily reminder.</p></details>
 
-<footer style="border-top: 1px solid #ECEBF5; background: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 15px; color: #4A4960">
-<p style="margin: 0">© 2026 Monthwise. Made for iPhone.</p>
-<nav class="mw-nav" aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 24px">
-<a href="privacy.html">Privacy Policy</a>
-<a href="terms.html">Terms of Use</a>
-<a href="support.html">Support</a>
-</nav>
+<div class="rv" style="margin-top: 40px; background: #ECEBFF; border-radius: 22px; padding: 24px 28px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<p class="h" style="margin: 0; font-weight: 700; font-size: 19px; color: #15142B">Want the details?</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a href="privacy.html" style="background: #FFFFFF; color: #15142B; font-weight: 600; font-size: 16px; padding: 12px 18px; border-radius: 12px">Privacy Policy</a>
+<a href="terms.html" style="background: #FFFFFF; color: #15142B; font-weight: 600; font-size: 16px; padding: 12px 18px; border-radius: 12px">Terms &amp; Conditions</a>
+</div>
+</div>
+</section>
+<section class="wrap" style="padding-bottom: 112px">
+<div class="rv" style="position: relative; overflow: hidden; border-radius: 28px; background: #15142B; color: #FFFFFF; padding: clamp(36px, 5vw, 56px); display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+<div aria-hidden="true" style="position: absolute; right: -100px; top: -140px; width: 380px; height: 380px; border-radius: 50%; border: 1px solid rgba(255,255,255,.09)"></div>
+<div aria-hidden="true" style="position: absolute; right: -30px; top: -60px; width: 220px; height: 220px; border-radius: 50%; border: 1px solid rgba(255,255,255,.12)"></div>
+<div style="position: relative; flex: 1 1 380px">
+<h2 class="h" style="font-weight: 800; font-size: clamp(28px, 3.4vw, 38px); letter-spacing: -0.03em; margin: 0 0 10px">Still have a question?</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #B9B8D3">Write to us any time. A real person reads every email.</p>
+</div>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn" href="mailto:monthwise.support@gmail.com" style="display: inline-flex; align-items: center; gap: 10px; background: #FFFFFF; color: #15142B; padding: 15px 22px; border-radius: 16px; font-weight: 600; font-size: 16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5856D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Email support</a>
+<a href="support.html" style="display: inline-flex; align-items: center; padding: 15px 22px; border-radius: 16px; font-weight: 600; font-size: 16px; color: #FFFFFF; border: 1px solid rgba(255,255,255,.25)">Visit Support →</a>
+</div>
+</div>
+</section>
+<footer style="border-top: 1px solid rgba(21,20,43,.08); background: #FFFFFF">
+<div class="wrap" style="padding-top: 40px; padding-bottom: 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; font-size: 15px; color: #6B6A85">
+<div style="display: flex; align-items: center; gap: 10px"><img src="images/app-icon.png" alt="" style="width: 28px; height: 28px; border-radius: 7px"><span class="h" style="font-weight: 800; color: #15142B">Monthwise</span><span>© 2026</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<a href="privacy.html" style="color: #4A4966">Privacy Policy</a>
+<a href="terms.html" style="color: #4A4966">Terms &amp; Conditions</a>
+<a href="support.html" style="color: #4A4966">Support</a>
+<a href="mailto:monthwise.support@gmail.com" style="color: #4A4966">monthwise.support@gmail.com</a>
+</div>
 </div>
 </footer>
 </div>

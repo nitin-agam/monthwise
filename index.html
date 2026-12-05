@@ -3,239 +3,275 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Monthwise: Budget & Expense Tracker for iPhone</title>
-<meta name="description" content="Log spending in seconds, keep one monthly budget and see bills before they hit. No bank login, no account. Private expense tracker for iPhone.">
-<meta property="og:title" content="Monthwise: Budget & Expense Tracker for iPhone">
-<meta property="og:description" content="Log spending in seconds, keep one monthly budget and see bills before they hit. No bank login, no account. Private expense tracker for iPhone.">
+<title>Monthwise: Budget &amp; Expense Tracker for iPhone</title>
+<meta name="description" content="Log spending in seconds, see your budget pace and month-end forecast, and never miss a bill. No account, no ads. A private expense tracker for iPhone.">
+<meta property="og:title" content="Monthwise: Budget &amp; Expense Tracker for iPhone">
+<meta property="og:description" content="Log spending in seconds, see your budget pace and month-end forecast, and never miss a bill. No account, no ads. A private expense tracker for iPhone.">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#5856D6">
 <!-- After launch, uncomment for the Safari app banner: <meta name="apple-itunes-app" content="app-id=6841328059"> -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="apple-touch-icon" href="images/app-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F7F7FB}
-a{color:#4B48D0}a:hover{color:#2F2CA8}
-@keyframes mwUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-@keyframes mwBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.mw-a1{animation:mwUp 1s cubic-bezier(.16,1,.3,1) both}.mw-a2{animation:mwUp 1s .12s cubic-bezier(.16,1,.3,1) both}.mw-a3{animation:mwUp 1.2s .25s cubic-bezier(.16,1,.3,1) both}
-.mw-bob{animation:mwBob 6s ease-in-out infinite}.mw-bob2{animation:mwBob 7s 1s ease-in-out infinite}.mw-bob3{animation:mwBob 8s .5s ease-in-out infinite}
-@supports (animation-timeline: view()){.mw-rv{animation:mwUp linear both;animation-timeline:view();animation-range:entry 0% cover 22%}}
-.mw-nav a{color:#3A3950;text-decoration:none;font-weight:500}.mw-nav a:hover{color:#14132B}
-.mw-btn{transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s}.mw-btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(20,19,43,.5)}
-.mw-card{transition:transform .5s cubic-bezier(.16,1,.3,1)}.mw-card:hover{transform:translateY(-6px)}
-@media (max-width: 820px){.mw-side,.mw-chip{display:none !important}}
-@media (prefers-reduced-motion: reduce){.mw-a1,.mw-a2,.mw-a3,.mw-bob,.mw-bob2,.mw-bob3,.mw-rv{animation:none !important}}
+body{margin:0;background:#F6F6FB}
+a{color:#4B49C8;text-decoration:none}a:hover{color:#2F2DA0}
+.wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+.h{font-family:'Plus Jakarta Sans',sans-serif}
+.stack{display:flex;flex-direction:column;gap:24px}
+.big{width:100%;box-sizing:border-box;border-radius:28px;padding:clamp(36px,5.5vw,64px);position:relative;overflow:hidden}
+.eyebrow{margin:0 0 12px;color:#5856D6;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.h2{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(32px,4vw,48px);letter-spacing:-0.03em;line-height:1.08;margin:0}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-16px)}}
+@keyframes floatB{50%{transform:translateY(12px) rotate(3deg)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes ping{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.9);opacity:0}}
+.in{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}
+.fl{animation:float 6s ease-in-out infinite}.fl2{animation:floatB 7s ease-in-out infinite}
+.mq{animation:mq 28s linear infinite}
+.ping{animation:ping 2.4s ease-out infinite}
+.card{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}.card:hover{transform:translateY(-6px);box-shadow:0 24px 60px -24px rgba(60,58,170,.35)}
+.btn{transition:transform .25s,box-shadow .25s}.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(88,86,214,.7)}
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;text-align:left;padding:0 0 14px;color:#15142B}
+.cmp th:not(:first-child),.cmp td:not(:first-child){text-align:center;width:120px}
+.cmp td{padding:13px 0;border-top:1px solid rgba(21,20,43,.08);color:#3D3C58}
+.cmp td:first-child{font-weight:500;color:#15142B}
+.cmp .pro{color:#3F3DB8;font-weight:600}
+.cmp .no{color:#A3A2BC}
+.tick{display:inline-block;width:22px;height:22px;border-radius:50%;background:#E5F6EC;color:#1F9D55;font-weight:800;font-size:13px;line-height:22px}
+.tick.p{background:#5856D6;color:#FFFFFF}
+@media (max-width:720px){.wide{grid-column:auto!important}.cmp th:not(:first-child),.cmp td:not(:first-child){width:84px}}
+@supports (animation-timeline: view()){.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #14132B; background: #F7F7FB; overflow-x: hidden; -webkit-font-smoothing: antialiased">
+<div style="font-family: Inter, system-ui, sans-serif; color: #15142B; background: #F6F6FB; overflow: hidden">
 
-<section style="position: relative; overflow: hidden; padding-bottom: 40px">
-<div aria-hidden="true" style="position: absolute; width: 720px; height: 720px; border-radius: 50%; background: #A9A7FF; opacity: .45; filter: blur(110px); top: 180px; left: 50%; transform: translateX(-80%)"></div>
-<div aria-hidden="true" style="position: absolute; width: 560px; height: 560px; border-radius: 50%; background: #FFC2D9; opacity: .4; filter: blur(110px); top: 320px; left: 50%; transform: translateX(10%)"></div>
-
-<header style="position: relative; max-width: 1200px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #14132B">
-<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#5856D6"></rect><rect x="9" y="11" width="18" height="16" rx="4" fill="#FFFFFF"></rect><rect x="12.5" y="8" width="2.5" height="5" rx="1.25" fill="#C9C7FF"></rect><rect x="21" y="8" width="2.5" height="5" rx="1.25" fill="#C9C7FF"></rect><rect x="12" y="17" width="4" height="4" rx="1" fill="#5856D6"></rect><rect x="17" y="17" width="4" height="4" rx="1" fill="#5856D6"></rect><rect x="22" y="17" width="2.5" height="4" rx="1" fill="#D4D3F7"></rect></svg>
-<span style="font-weight: 800; font-size: 19px; letter-spacing: -0.02em">Monthwise</span>
+<!-- Nav -->
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(246,246,251,.82); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(21,20,43,.06)">
+<nav class="wrap" style="padding-top: 14px; padding-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; color: #15142B">
+<img src="images/app-icon.png" alt="" style="width: 36px; height: 36px; border-radius: 9px">
+<span class="h" style="font-weight: 800; font-size: 20px; letter-spacing: -0.01em">Monthwise</span>
 </a>
-<nav class="mw-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 30px; font-size: 15px">
-<a href="#features">Features</a>
-<a href="#privacy">Privacy</a>
-<a href="#premium">Premium</a>
-<a href="support.html">Support</a>
-<a class="mw-btn" href="https://apps.apple.com/app/id6841328059" style="background: #14132B; color: #FFFFFF; padding: 11px 20px; border-radius: 999px">Get the app</a>
+<div style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap; font-size: 15px; font-weight: 500">
+<a href="#features" style="color: #4A4966">Features</a>
+<a href="#privacy" style="color: #4A4966">Privacy</a>
+<a href="#plans" style="color: #4A4966">Plans</a>
+<a href="support.html" style="color: #4A4966">Support</a>
+<a class="btn" href="https://apps.apple.com/app/id6841328059" style="background: #5856D6; color: #FFFFFF; padding: 11px 18px; border-radius: 12px; font-weight: 600">Download</a>
+</div>
 </nav>
 </header>
 
-<div style="position: relative; max-width: 900px; margin: 0 auto; padding: 72px 24px 0; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 26px">
-<p class="mw-a1" style="margin: 0; background: rgba(255,255,255,.7); border: 1px solid #E4E3F5; color: #3E3BB6; font-weight: 600; font-size: 14px; padding: 8px 16px; border-radius: 999px">Private budget &amp; expense tracker for iPhone</p>
-<h1 class="mw-a1" style="margin: 0; font-weight: 800; font-size: clamp(48px, 7.4vw, 104px); line-height: .98; letter-spacing: -0.05em">Know where your<br>month goes.</h1>
-<p class="mw-a2" style="margin: 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; color: #4A4960; max-width: 600px">Log spending in seconds, keep one budget for the month, and see bills before they hit. No bank login. No account. Just you and your iPhone.</p>
-<div id="download" class="mw-a2" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px">
-<a class="mw-btn" href="https://apps.apple.com/app/id6841328059" style="display: inline-flex; align-items: center; gap: 12px; background: #14132B; color: #FFFFFF; text-decoration: none; padding: 14px 26px; border-radius: 16px; min-height: 44px; box-sizing: border-box">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>
-<span style="display: flex; flex-direction: column; line-height: 1.15; text-align: left"><span style="font-size: 12px; opacity: .75">Download on the</span><span style="font-size: 19px; font-weight: 700">App Store</span></span>
+<!-- Hero -->
+<section class="wrap" style="position: relative; padding-top: 72px; padding-bottom: 112px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 460px; min-width: 0">
+<div class="in" style="display: inline-flex; align-items: center; gap: 8px; background: #ECEBFF; color: #3F3DB8; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600">
+<span style="position: relative; width: 8px; height: 8px"><span class="ping" style="position: absolute; inset: 0; border-radius: 50%; background: #5856D6"></span><span style="position: absolute; inset: 0; border-radius: 50%; background: #5856D6"></span></span>
+New on the App Store for iPhone
+</div>
+<h1 class="in d1 h" style="font-weight: 800; font-size: clamp(44px, 6vw, 76px); line-height: 1.02; letter-spacing: -0.04em; margin: 22px 0 20px">Know where your month is heading.</h1>
+<p class="in d2" style="font-size: 20px; line-height: 1.55; color: #4A4966; margin: 0 0 32px; max-width: 520px">Monthwise is a calm, private expense tracker. Log spending in seconds, see your budget pace and month-end forecast, and never miss a bill. No account. No ads. Your data stays on your iPhone.</p>
+<div class="in d3" style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+<a class="btn" href="https://apps.apple.com/app/id6841328059" style="display: inline-flex; align-items: center; gap: 10px; background: #15142B; color: #FFFFFF; padding: 16px 24px; border-radius: 16px; font-weight: 600; font-size: 16px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+Download on the App Store
 </a>
-<p style="margin: 0; font-size: 15px; color: #4A4960">Free to start · 2-week Premium trial</p>
+<a href="#features" style="padding: 16px 20px; font-weight: 600; font-size: 16px; color: #3F3DB8">See how it works →</a>
+</div>
+<div class="in d3" style="display: flex; flex-wrap: wrap; gap: 22px; margin-top: 36px; font-size: 14px; color: #4A4966; font-weight: 500">
+<span style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>No sign-up</span>
+<span style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>No tracking</span>
+<span style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>12 currencies</span>
+<span style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Free to start</span>
 </div>
 </div>
 
-<div class="mw-a3" style="position: relative; max-width: 1080px; height: 680px; margin: 64px auto 0">
-<div class="mw-side" style="position: absolute; left: 50%; top: 90px; transform: translateX(-118%) rotate(-7deg); z-index: 1">
-<div role="img" aria-label="Add Expense screen" style="width: 270px; border-radius: 46px; background: #14132B; padding: 10px; box-shadow: 0 40px 80px -30px rgba(40,36,140,.5)">
-<div style="border-radius: 37px; background: #F3F3F8; padding: 40px 16px 20px; display: flex; flex-direction: column; gap: 14px; height: 500px; box-sizing: border-box">
-<p style="margin: 0; text-align: center; font-size: 14px; font-weight: 700">Add Expense</p>
-<p style="margin: 6px 0; text-align: center; font-size: 46px; font-weight: 800; letter-spacing: -0.04em">$12.40</p>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; font-size: 11px; font-weight: 700; text-align: center">
-<span style="background: #5856D6; color: #FFFFFF; border-radius: 12px; padding: 12px 2px">Food</span><span style="background: #FFFFFF; border-radius: 12px; padding: 12px 2px">Transport</span><span style="background: #FFFFFF; border-radius: 12px; padding: 12px 2px">Shopping</span>
-<span style="background: #FFFFFF; border-radius: 12px; padding: 12px 2px">Bills</span><span style="background: #FFFFFF; border-radius: 12px; padding: 12px 2px">Health</span><span style="background: #FFFFFF; border-radius: 12px; padding: 12px 2px">More</span>
+<div style="flex: 1 1 460px; min-width: 0; position: relative; height: 640px; display: flex; justify-content: center">
+<div style="position: absolute; width: 520px; height: 520px; top: 50px; border-radius: 50%; background: radial-gradient(circle, rgba(88,86,214,.22), rgba(88,86,214,0) 68%)"></div>
+<div class="fl2" style="position: absolute; left: 4%; top: 120px; width: 250px; padding: 9px; background: #15142B; border-radius: 46px; box-shadow: 0 40px 80px -30px rgba(21,20,43,.5); opacity: .96">
+<img src="images/screen-insights.jpg" alt="Monthwise Insights screen" style="display: block; width: 100%; border-radius: 38px">
 </div>
-<p style="margin: 0; background: #FFFFFF; border-radius: 12px; padding: 12px; font-size: 12px; color: #6B6A80">Lunch with Sam</p>
-<p style="margin: auto 0 0; background: #5856D6; color: #FFFFFF; border-radius: 14px; padding: 14px; text-align: center; font-weight: 700; font-size: 14px">Save</p>
+<div class="fl" style="position: absolute; right: 6%; top: 20px; width: 280px; padding: 10px; background: #15142B; border-radius: 50px; box-shadow: 0 50px 100px -30px rgba(21,20,43,.55)">
+<img src="images/screen-home.jpg" alt="Monthwise Home screen showing spent this month and monthly budget" style="display: block; width: 100%; border-radius: 41px">
 </div>
-</div>
-</div>
-
-<div class="mw-side" style="position: absolute; left: 50%; top: 90px; transform: translateX(18%) rotate(7deg); z-index: 1">
-<div role="img" aria-label="Insights screen with spending by category" style="width: 270px; border-radius: 46px; background: #14132B; padding: 10px; box-shadow: 0 40px 80px -30px rgba(40,36,140,.5)">
-<div style="border-radius: 37px; background: #F3F3F8; padding: 40px 16px 20px; display: flex; flex-direction: column; gap: 12px; height: 500px; box-sizing: border-box">
-<p style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.03em">Insights</p>
-<div style="background: #FFFFFF; border-radius: 18px; padding: 16px; display: flex; justify-content: center">
-<svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="52" fill="none" stroke="#ECEBFD" stroke-width="20"></circle><circle cx="70" cy="70" r="52" fill="none" stroke="#5856D6" stroke-width="20" stroke-dasharray="137 327" transform="rotate(-90 70 70)"></circle><circle cx="70" cy="70" r="52" fill="none" stroke="#9A98F2" stroke-width="20" stroke-dasharray="82 327" stroke-dashoffset="-137" transform="rotate(-90 70 70)"></circle><circle cx="70" cy="70" r="52" fill="none" stroke="#FFB98C" stroke-width="20" stroke-dasharray="52 327" stroke-dashoffset="-219" transform="rotate(-90 70 70)"></circle></svg>
-</div>
-<div style="background: #FFFFFF; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; font-size: 12px">
-<div style="display: flex; justify-content: space-between"><span>Food</span><span style="font-weight: 700">$540</span></div>
-<div style="display: flex; justify-content: space-between"><span>Transport</span><span style="font-weight: 700">$322</span></div>
-<div style="display: flex; justify-content: space-between"><span>Shopping</span><span style="font-weight: 700">$205</span></div>
-</div>
-</div>
-</div>
-</div>
-
-<div style="position: absolute; left: 50%; top: 0; transform: translateX(-50%); z-index: 2">
-<div role="img" aria-label="Monthwise Home screen with this month's spending and budget" style="width: 310px; border-radius: 52px; background: #14132B; padding: 11px; box-shadow: 0 60px 120px -30px rgba(40,36,140,.6)">
-<div style="border-radius: 42px; background: #F3F3F8; padding: 46px 16px 16px; display: flex; flex-direction: column; gap: 12px; height: 620px; box-sizing: border-box">
-<div><p style="margin: 0; font-size: 12px; color: #6B6A80; font-weight: 700">December</p><p style="margin: 2px 0 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em">Home</p></div>
-<div style="background: #5856D6; color: #FFFFFF; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
-<p style="margin: 0; font-size: 12px; color: #E6E5FB">Spent this month</p>
-<p style="margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -0.03em">$1,284<span style="font-size: 20px; opacity: .7">.50</span></p>
-<div style="height: 8px; border-radius: 99px; background: rgba(255,255,255,.25)"><div style="width: 64%; height: 8px; border-radius: 99px; background: #FFFFFF"></div></div>
-<p style="margin: 0; font-size: 12px; color: #E6E5FB">$715.50 left of $2,000</p>
-</div>
-<div style="background: #FFFFFF; border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; font-size: 13px; font-weight: 700">Upcoming</p>
-<div style="display: flex; justify-content: space-between; font-size: 13px"><span>Rent · Dec 5</span><span style="font-weight: 700">$850.00</span></div>
-<div style="display: flex; justify-content: space-between; font-size: 13px"><span>Internet · Dec 12</span><span style="font-weight: 700">$45.00</span></div>
-</div>
-<div style="background: #FFFFFF; border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 11px">
-<p style="margin: 0; font-size: 13px; font-weight: 700">Recent</p>
-<div style="display: flex; align-items: center; gap: 10px; font-size: 13px"><span style="width: 32px; height: 32px; border-radius: 10px; background: #FFE8D6"></span><span style="flex: 1">Groceries</span><span style="font-weight: 700">$42.80</span></div>
-<div style="display: flex; align-items: center; gap: 10px; font-size: 13px"><span style="width: 32px; height: 32px; border-radius: 10px; background: #DDF3EC"></span><span style="flex: 1">Coffee</span><span style="font-weight: 700">$4.50</span></div>
-<div style="display: flex; align-items: center; gap: 10px; font-size: 13px"><span style="width: 32px; height: 32px; border-radius: 10px; background: #E2E9FF"></span><span style="flex: 1">Fuel</span><span style="font-weight: 700">$38.00</span></div>
-</div>
-</div>
-</div>
-</div>
-
-<div class="mw-chip" style="position: absolute; left: 4%; top: 40px; z-index: 3"><div class="mw-bob" style="background: rgba(255,255,255,.85); border: 1px solid #FFFFFF; border-radius: 18px; padding: 12px 16px; box-shadow: 0 20px 40px -18px rgba(40,36,140,.35); display: flex; align-items: center; gap: 10px; font-size: 14px"><span style="width: 30px; height: 30px; border-radius: 10px; background: #FFE8D6"></span><span><strong style="display: block">Groceries</strong><span style="color: #6B6A80">−$42.80 · just now</span></span></div></div>
-<div class="mw-chip" style="position: absolute; right: 3%; top: 120px; z-index: 3"><div class="mw-bob2" style="background: rgba(255,255,255,.85); border: 1px solid #FFFFFF; border-radius: 18px; padding: 12px 16px; box-shadow: 0 20px 40px -18px rgba(40,36,140,.35); font-size: 14px"><strong style="display: block">Budget</strong><span style="color: #6B6A80">64% used · 27 days left</span></div></div>
-<div class="mw-chip" style="position: absolute; right: 8%; top: 470px; z-index: 3"><div class="mw-bob3" style="background: #14132B; color: #FFFFFF; border-radius: 18px; padding: 12px 16px; box-shadow: 0 20px 40px -18px rgba(20,19,43,.6); font-size: 14px"><strong style="display: block">Rent due in 2 days</strong><span style="color: #C9C7FF">$850.00 · Upcoming</span></div></div>
+<div class="fl h" style="position: absolute; left: 0; top: 40px; width: 84px; height: 84px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 18px 40px -16px rgba(60,58,170,.45); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 30px; color: #5856D6; animation-delay: -2s" aria-hidden="true">₹</div>
+<div class="fl2 h" style="position: absolute; right: 0; bottom: 70px; width: 72px; height: 72px; border-radius: 50%; background: #5856D6; box-shadow: 0 18px 40px -12px rgba(88,86,214,.7); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 26px; color: #FFFFFF" aria-hidden="true">$</div>
+<div class="fl h" style="position: absolute; left: 30%; bottom: 10px; width: 60px; height: 60px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 18px 40px -16px rgba(60,58,170,.45); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; color: #5856D6; animation-delay: -4s" aria-hidden="true">€</div>
 </div>
 </section>
 
-<section id="features" style="max-width: 1200px; margin: 0 auto; padding: 120px 24px 60px">
-<div class="mw-rv" style="max-width: 760px; margin-bottom: 56px">
-<p style="margin: 0 0 14px; color: #4B48D0; font-weight: 700; font-size: 15px">Built for the way you actually spend</p>
-<h2 style="margin: 0; font-weight: 800; font-size: clamp(38px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.045em">Simple enough to use every day.</h2>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px">
-<article class="mw-rv mw-card" style="grid-row: span 2; background: #5856D6; color: #FFFFFF; border-radius: 32px; padding: 40px 40px 0; display: flex; flex-direction: column; gap: 14px; overflow: hidden; min-height: 560px">
-<h3 style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em">Add an expense in seconds.</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E6E5FB; max-width: 380px">Type the amount, tap a category, done. One fast screen, so tracking by hand actually sticks.</p>
-<div aria-hidden="true" style="margin: auto auto 0; width: 290px; border-radius: 44px 44px 0 0; background: #14132B; padding: 10px 10px 0">
-<div style="border-radius: 35px 35px 0 0; background: #F3F3F8; color: #14132B; padding: 34px 16px 24px; display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; text-align: center; font-size: 44px; font-weight: 800; letter-spacing: -0.04em">$12.40</p>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; font-size: 11px; font-weight: 700; text-align: center"><span style="background: #5856D6; color: #FFFFFF; border-radius: 12px; padding: 12px 2px">Food</span><span style="background: #FFFFFF; border-radius: 12px; padding: 12px 2px">Transport</span><span style="background: #FFFFFF; border-radius: 12px; padding: 12px 2px">Bills</span></div>
-<p style="margin: 0; background: #5856D6; color: #FFFFFF; border-radius: 14px; padding: 14px; text-align: center; font-weight: 700; font-size: 14px">Save</p>
+<!-- Currency marquee -->
+<div style="border-top: 1px solid rgba(21,20,43,.07); border-bottom: 1px solid rgba(21,20,43,.07); background: #FFFFFF; padding: 22px 0; overflow: hidden" aria-label="Supported currencies: INR, USD, EUR, GBP, CAD, AUD, NZD, SGD, AED, ZAR, HKD, PHP">
+<div class="mq h" style="display: flex; gap: 56px; width: max-content; font-weight: 700; font-size: 20px; color: #8A89A6" aria-hidden="true">
+<span>₹ INR</span><span>$ USD</span><span>€ EUR</span><span>£ GBP</span><span>CA$ CAD</span><span>A$ AUD</span><span>NZ$ NZD</span><span>SGD</span><span>AED</span><span>ZAR</span><span>HK$ HKD</span><span>₱ PHP</span>
+<span>₹ INR</span><span>$ USD</span><span>€ EUR</span><span>£ GBP</span><span>CA$ CAD</span><span>A$ AUD</span><span>NZ$ NZD</span><span>SGD</span><span>AED</span><span>ZAR</span><span>HK$ HKD</span><span>₱ PHP</span>
 </div>
 </div>
-</article>
-<article class="mw-rv mw-card" style="background: #FFFFFF; border-radius: 32px; padding: 36px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap">
-<svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" fill="none" stroke="#ECEBFD" stroke-width="14"></circle><circle cx="60" cy="60" r="48" fill="none" stroke="#5856D6" stroke-width="14" stroke-linecap="round" stroke-dasharray="193 302" transform="rotate(-90 60 60)"></circle><text x="60" y="66" text-anchor="middle" font-size="22" font-weight="800" fill="#14132B">64%</text></svg>
-<div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.03em">One budget for the month.</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A4960">One number, always visible. No juggling a dozen category budgets.</p></div>
-</article>
-<article class="mw-rv mw-card" style="background: #FFFFFF; border-radius: 32px; padding: 36px; display: flex; flex-direction: column; gap: 18px">
-<div aria-hidden="true" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
-<div style="display: flex; justify-content: space-between; background: #F3F3F8; border-radius: 14px; padding: 12px 16px"><span>Rent · Dec 5</span><strong>$850</strong></div>
-<div style="display: flex; justify-content: space-between; background: #F3F3F8; border-radius: 14px; padding: 12px 16px"><span>Phone · Dec 9</span><strong>$25</strong></div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.03em">See bills before they hit.</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A4960">Rent, subscriptions, EMIs. Mark one paid and it becomes a real expense.</p></div>
-</article>
-</div>
-<article class="mw-rv mw-card" style="margin-top: 20px; background: #FFFFFF; border-radius: 32px; padding: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
-<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em">See where it all went.</h3><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A4960">Insights break your month down by category, so surprises show up before the month ends, not after.</p></div>
-<div aria-hidden="true" style="flex: 1 1 420px; display: flex; align-items: flex-end; gap: 14px; height: 180px">
-<div style="flex: 1; height: 62%; border-radius: 14px; background: #E4E3FB"></div><div style="flex: 1; height: 78%; border-radius: 14px; background: #C9C7FF"></div><div style="flex: 1; height: 54%; border-radius: 14px; background: #E4E3FB"></div><div style="flex: 1; height: 92%; border-radius: 14px; background: #5856D6"></div><div style="flex: 1; height: 70%; border-radius: 14px; background: #C9C7FF"></div><div style="flex: 1; height: 44%; border-radius: 14px; background: #E4E3FB"></div>
-</div>
-</article>
-</section>
 
-<section id="all-features" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 100px">
-<div class="mw-rv" style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; margin-bottom: 56px">
-<p style="margin: 0; color: #4B48D0; font-weight: 700; font-size: 15px">Core features</p>
-<h2 style="margin: 0; font-weight: 800; font-size: clamp(38px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.045em">Everything you need.<br>Nothing you don't.</h2>
+<!-- Every card section, 24px apart -->
+<main class="wrap" style="padding-top: 112px; padding-bottom: 112px">
+
+<div id="features" class="rv" style="text-align: center; max-width: 720px; margin: 0 auto 48px">
+<p class="eyebrow">Everything you need, nothing you don't</p>
+<h2 class="h2">Budgeting that feels light.</h2>
 </div>
-<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px">
-<li class="mw-rv mw-card" style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="width: 48px; height: 48px; border-radius: 14px; background: #ECEBFD; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5856D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg></span><h3 style="margin: 0; font-size: 18px; font-weight: 800">Quick add</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A4960">Amount, category, save. Under five seconds.</p></li>
-<li class="mw-rv mw-card" style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="width: 48px; height: 48px; border-radius: 14px; background: #ECEBFD; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5856D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 9 9h-9z"></path></svg></span><h3 style="margin: 0; font-size: 18px; font-weight: 800">Monthly budget</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A4960">One number for the month, and what's left at a glance.</p></li>
-<li class="mw-rv mw-card" style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="width: 48px; height: 48px; border-radius: 14px; background: #ECEBFD; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5856D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M8 3v4M16 3v4M3 10h18M12 14v3l2 1"></path></svg></span><h3 style="margin: 0; font-size: 18px; font-weight: 800">Upcoming payments</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A4960">Rent, bills and subscriptions, shown before they're due.</p></li>
-<li class="mw-rv mw-card" style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="width: 48px; height: 48px; border-radius: 14px; background: #ECEBFD; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5856D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span><h3 style="margin: 0; font-size: 18px; font-weight: 800">Insights</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A4960">See spending by category and how this month compares.</p></li>
-<li class="mw-rv mw-card" style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="width: 48px; height: 48px; border-radius: 14px; background: #ECEBFD; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5856D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></span><h3 style="margin: 0; font-size: 18px; font-weight: 800">Income tracking</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A4960">Log salary and other income to see the full picture.</p></li>
-<li class="mw-rv mw-card" style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="width: 48px; height: 48px; border-radius: 14px; background: #ECEBFD; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5856D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><path d="M17.5 14v7M14 17.5h7"></path></svg></span><h3 style="margin: 0; font-size: 18px; font-weight: 800">Custom categories</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A4960">Add your own on top of the built-in ones.</p></li>
-<li class="mw-rv mw-card" style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="width: 48px; height: 48px; border-radius: 14px; background: #ECEBFD; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5856D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"></path></svg></span><h3 style="margin: 0; font-size: 18px; font-weight: 800">6 currencies</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A4960">INR, USD, EUR, GBP, CAD and AUD.</p></li>
-<li class="mw-rv mw-card" style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="width: 48px; height: 48px; border-radius: 14px; background: #ECEBFD; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5856D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"></path><path d="M9 10v1M15 10v1M9.5 15.5a4 4 0 0 0 5 0"></path></svg></span><h3 style="margin: 0; font-size: 18px; font-weight: 800">Face ID lock</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A4960">Lock the app with Face ID or Touch ID.</p></li>
-<li class="mw-rv mw-card" style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="width: 48px; height: 48px; border-radius: 14px; background: #ECEBFD; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5856D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg></span><h3 style="margin: 0; font-size: 18px; font-weight: 800">Daily reminder</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A4960">A gentle nudge to log today, skipped once you have.</p></li>
-<li class="mw-rv mw-card" style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="width: 48px; height: 48px; border-radius: 14px; background: #ECEBFD; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5856D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg></span><h3 style="margin: 0; font-size: 18px; font-weight: 800">Backup &amp; restore</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A4960">Export a backup file and restore it on any iPhone.</p></li>
-<li class="mw-rv mw-card" style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="width: 48px; height: 48px; border-radius: 14px; background: #ECEBFD; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5856D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></span><h3 style="margin: 0; font-size: 18px; font-weight: 800">Light &amp; dark mode</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A4960">Follows your iPhone, or pick the look you like.</p></li>
-<li class="mw-rv mw-card" style="background: #14132B; color: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="display: flex; justify-content: space-between; align-items: center"><span style="width: 48px; height: 48px; border-radius: 14px; background: #2A2860; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9C7FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M3 15h18M9 3v18"></path></svg></span><span style="font-size: 12px; font-weight: 700; color: #14132B; background: #C9C7FF; padding: 5px 10px; border-radius: 999px">Premium</span></span><h3 style="margin: 0; font-size: 18px; font-weight: 800">CSV export</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #D6D5F5">Open your spending in Numbers or Excel.</p></li>
+
+<div class="stack">
+
+<!-- Feature bento -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<article class="card rv wide" style="grid-column: span 2; min-width: 0; background: #5856D6; color: #FFFFFF; border-radius: 28px; padding: 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; overflow: hidden; min-height: 380px">
+<div style="flex: 1 1 260px; min-width: 0">
+<h3 class="h" style="font-weight: 800; font-size: 30px; letter-spacing: -0.02em; margin: 0 0 14px">Pace and a month-end forecast</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,.85)">See how much you should have spent by today, how much is left each day, and where the month is heading, with upcoming bills counted in.</p>
+</div>
+<div style="flex: 0 0 230px; margin-bottom: -120px; padding: 9px; background: #15142B; border-radius: 42px; transform: rotate(-4deg)"><img src="images/screen-budget.jpg" alt="Budget screen with ring, pace and daily allowance" style="display: block; width: 100%; border-radius: 34px"></div>
+</article>
+<article class="card rv" style="min-width: 0; background: #FFFFFF; border-radius: 28px; padding: 32px; overflow: hidden; min-height: 380px; display: flex; flex-direction: column">
+<h3 class="h" style="font-weight: 800; font-size: 23px; letter-spacing: -0.01em; margin: 0 0 10px">Log in seconds</h3>
+<p style="margin: 0 0 24px; font-size: 16px; line-height: 1.6; color: #4A4966">Amount, category, done. Notes, dates and payment methods when you want them.</p>
+<div style="margin: auto auto -150px; width: 210px; padding: 8px; background: #15142B; border-radius: 38px"><img src="images/screen-add-expense.jpg" alt="Add Expense screen" style="display: block; width: 100%; border-radius: 31px"></div>
+</article>
+<article class="card rv" style="min-width: 0; background: #FFFFFF; border-radius: 28px; padding: 32px; overflow: hidden; min-height: 380px; display: flex; flex-direction: column">
+<h3 class="h" style="font-weight: 800; font-size: 23px; letter-spacing: -0.01em; margin: 0 0 10px">Never miss a bill</h3>
+<p style="margin: 0 0 24px; font-size: 16px; line-height: 1.6; color: #4A4966">Rent, insurance, subscriptions. See what's due, then mark it paid in one tap.</p>
+<div style="margin: auto auto -150px; width: 210px; padding: 8px; background: #15142B; border-radius: 38px"><img src="images/screen-upcoming.jpg" alt="Upcoming Payments screen" style="display: block; width: 100%; border-radius: 31px"></div>
+</article>
+<article class="card rv wide" style="grid-column: span 2; min-width: 0; background: #ECEBFF; border-radius: 28px; padding: 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; overflow: hidden; min-height: 380px">
+<div style="flex: 0 0 230px; margin-bottom: -120px; padding: 9px; background: #15142B; border-radius: 42px; transform: rotate(4deg)"><img src="images/screen-insights.jpg" alt="Insights screen with spending by category" style="display: block; width: 100%; border-radius: 34px"></div>
+<div style="flex: 1 1 260px; min-width: 0">
+<h3 class="h" style="font-weight: 800; font-size: 30px; letter-spacing: -0.02em; margin: 0 0 14px">Insights that make sense</h3>
+<p style="margin: 0 0 22px; font-size: 17px; line-height: 1.6; color: #4A4966">One screen that explains your month. Clear numbers, no jargon.</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px 20px; font-size: 15px; line-height: 1.45; color: #3D3C58">
+<li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: #5856D6; font-weight: 800">•</span><span><b style="color: #15142B">Spent, earned and saved</b>, plus budget used against how much of the month has gone</span></li>
+<li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: #5856D6; font-weight: 800">•</span><span><b style="color: #15142B">Spending by category</b>; tap one to see its entries</span></li>
+<li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: #5856D6; font-weight: 800">•</span><span><b style="color: #15142B">Top expenses</b> and <b style="color: #15142B">income sources</b></span></li>
+<li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: #5856D6; font-weight: 800">•</span><span><b style="color: #15142B">Spending calendar</b>, every day shaded by how much you spent</span></li>
+<li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: #5856D6; font-weight: 800">•</span><span><b style="color: #15142B">Your patterns</b>: priciest weekday and time of day</span></li>
+<li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: #5856D6; font-weight: 800">•</span><span><b style="color: #15142B">This month in numbers</b>: daily average, biggest day, no-spend days</span></li>
+<li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: #5856D6; font-weight: 800">•</span><span><b style="color: #15142B">Compared with last month</b>, category by category</span></li>
+<li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: #5856D6; font-weight: 800">•</span><span><b style="color: #15142B">Payment methods</b> and a <b style="color: #15142B">6-month trend</b></span></li>
 </ul>
+<p style="margin: 18px 0 0; font-size: 13px; color: #6B6A85">Calendar, patterns, numbers, comparisons, payment methods and the trend come with Premium.</p>
+</div>
+</article>
+</div>
+
+<!-- Small features -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
+<div class="card rv" style="background: #FFFFFF; border-radius: 22px; padding: 28px">
+<div style="width: 48px; height: 48px; border-radius: 14px; background: #FFF1E3; display: flex; align-items: center; justify-content: center; margin-bottom: 18px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C26A12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3 4 4.5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8z"></path></svg></div>
+<h3 class="h" style="font-weight: 700; font-size: 18px; margin: 0 0 8px">Streaks and no-spend days</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A4966">Small daily habits that keep you honest.</p>
+</div>
+<div class="card rv" style="background: #FFFFFF; border-radius: 22px; padding: 28px">
+<div style="width: 48px; height: 48px; border-radius: 14px; background: #ECEBFF; display: flex; align-items: center; justify-content: center; margin-bottom: 18px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5856D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div>
+<h3 class="h" style="font-weight: 700; font-size: 18px; margin: 0 0 8px">Face ID app lock</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A4966">Keep your numbers away from curious eyes.</p>
+</div>
+<div class="card rv" style="background: #FFFFFF; border-radius: 22px; padding: 28px">
+<div style="width: 48px; height: 48px; border-radius: 14px; background: #E5F6EC; display: flex; align-items: center; justify-content: center; margin-bottom: 18px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg></div>
+<h3 class="h" style="font-weight: 700; font-size: 18px; margin: 0 0 8px">Daily reminder</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A4966">One gentle nudge a day, at a time you pick.</p>
+</div>
+<div class="card rv" style="background: #FFFFFF; border-radius: 22px; padding: 28px">
+<div style="width: 48px; height: 48px; border-radius: 14px; background: #E6F0FB; display: flex; align-items: center; justify-content: center; margin-bottom: 18px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F6FC2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg></div>
+<h3 class="h" style="font-weight: 700; font-size: 18px; margin: 0 0 8px">Backup and restore</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A4966">Save a backup file and restore it anytime, even on a new iPhone.</p>
+</div>
+</div>
+
+<!-- How it works -->
+<section class="big" style="background: #F0EFFF; border: 1px solid rgba(88,86,214,.10)">
+<div class="rv" style="text-align: center; margin: 0 0 40px">
+<p class="eyebrow">How it works</p>
+<h2 class="h2">Set up in under a minute.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
+<div class="rv" style="background: #FFFFFF; border-radius: 22px; padding: 28px">
+<div class="h" style="font-weight: 800; font-size: 44px; letter-spacing: -0.03em; color: #5856D6; line-height: 1">01</div>
+<h3 class="h" style="font-weight: 700; font-size: 20px; margin: 16px 0 8px">Pick your currency</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A4966">Choose from 12, with the number format people actually use, like ₹1,24,500 or $124,500.</p>
+</div>
+<div class="rv" style="background: #FFFFFF; border-radius: 22px; padding: 28px">
+<div class="h" style="font-weight: 800; font-size: 44px; letter-spacing: -0.03em; color: #5856D6; line-height: 1">02</div>
+<h3 class="h" style="font-weight: 700; font-size: 20px; margin: 16px 0 8px">Set a monthly budget</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A4966">Tap a suggested amount or type your own. Change it whenever life changes.</p>
+</div>
+<div class="rv" style="background: #FFFFFF; border-radius: 22px; padding: 28px">
+<div class="h" style="font-weight: 800; font-size: 44px; letter-spacing: -0.03em; color: #5856D6; line-height: 1">03</div>
+<h3 class="h" style="font-weight: 700; font-size: 20px; margin: 16px 0 8px">Log as you go</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A4966">Add each spend in a few taps. Monthwise does the maths and keeps you on pace.</p>
+</div>
+</div>
 </section>
 
-<section id="privacy" style="padding: 60px 24px">
-<div style="max-width: 1200px; margin: 0 auto; background: #121033; color: #FFFFFF; border-radius: 40px; padding: clamp(40px, 6vw, 88px); position: relative; overflow: hidden">
-<div aria-hidden="true" style="position: absolute; width: 520px; height: 520px; border-radius: 50%; background: #5856D6; opacity: .55; filter: blur(120px); right: -120px; top: -160px"></div>
-<div style="position: relative; display: flex; flex-wrap: wrap; gap: 56px">
-<div class="mw-rv" style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; color: #C9C7FF; font-weight: 700; font-size: 15px">Privacy first</p>
-<h2 style="margin: 0; font-weight: 800; font-size: clamp(40px, 5vw, 68px); line-height: 1; letter-spacing: -0.045em">Your money<br>stays yours.</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #D6D5F5; max-width: 440px">Monthwise never asks for your bank, card or UPI details. No sign-up, and no server holding your spending.</p>
+<!-- Privacy band -->
+<section id="privacy" class="big rv" style="background: #15142B; color: #FFFFFF">
+<div aria-hidden="true" style="position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%; border: 1px solid rgba(255,255,255,.08)"></div>
+<div aria-hidden="true" style="position: absolute; right: -40px; top: -40px; width: 260px; height: 260px; border-radius: 50%; border: 1px solid rgba(255,255,255,.1)"></div>
+<p class="eyebrow" style="color: #A9A8F5">Privacy first</p>
+<h2 class="h2" style="margin: 0 0 44px; max-width: 720px">Your money is your business. Not ours.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
+<div><h3 class="h" style="font-size: 18px; font-weight: 700; margin: 0 0 8px">No account</h3><p style="margin: 0; color: #B9B8D3; line-height: 1.6; font-size: 15px">Open the app and start. No email, no password, no sign-in.</p></div>
+<div><h3 class="h" style="font-size: 18px; font-weight: 700; margin: 0 0 8px">Stays on your iPhone</h3><p style="margin: 0; color: #B9B8D3; line-height: 1.6; font-size: 15px">Every entry is stored on your device. We have no servers holding your data.</p></div>
+<div><h3 class="h" style="font-size: 18px; font-weight: 700; margin: 0 0 8px">No tracking, no ads</h3><p style="margin: 0; color: #B9B8D3; line-height: 1.6; font-size: 15px">No analytics, no ad networks, no third-party SDKs. Ever.</p></div>
+<div><h3 class="h" style="font-size: 18px; font-weight: 700; margin: 0 0 8px">You're in control</h3><p style="margin: 0; color: #B9B8D3; line-height: 1.6; font-size: 15px">Back up or erase everything from Settings, anytime.</p></div>
 </div>
-<ul class="mw-rv" style="flex: 1 1 380px; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
-<li style="display: flex; gap: 16px; padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,.12)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9C7FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg><span><strong style="display: block; font-size: 18px">No bank login</strong><span style="color: #D6D5F5">You add what you spend. Nothing connects to your accounts.</span></span></li>
-<li style="display: flex; gap: 16px; padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,.12)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9C7FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M11 18h2"></path></svg><span><strong style="display: block; font-size: 18px">Stays on your iPhone</strong><span style="color: #D6D5F5">Entries live on your device. Export a backup anytime.</span></span></li>
-<li style="display: flex; gap: 16px; padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,.12)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9C7FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"></path><path d="M9 10v1M15 10v1M9.5 15.5a4 4 0 0 0 5 0"></path></svg><span><strong style="display: block; font-size: 18px">Face ID lock</strong><span style="color: #D6D5F5">Keep your numbers private, even when someone borrows your phone.</span></span></li>
-<li style="display: flex; gap: 16px; padding: 22px 0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9C7FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 5.1A9.9 9.9 0 0 1 12 5c5 0 9 5 9 7a10.5 10.5 0 0 1-2.4 3.3M6.1 6.1C4 7.6 3 9.6 3 12c0 2 4 7 9 7a9.6 9.6 0 0 0 4.4-1.1"></path></svg><span><strong style="display: block; font-size: 18px">Anonymous by design</strong><span style="color: #D6D5F5">Usage stats never include amounts or notes, and you can turn them off.</span></span></li>
-</ul>
+<a href="privacy.html" style="display: inline-block; margin-top: 44px; color: #FFFFFF; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,.4); padding-bottom: 2px">Read our privacy policy →</a>
+</section>
+
+<!-- Plans -->
+<section id="plans" class="big" style="background: linear-gradient(135deg, #ECEBFF 0%, #E3F1FF 55%, #E6F8F0 100%); border: 1px solid rgba(88,86,214,.12); display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div aria-hidden="true" style="position: absolute; right: -140px; bottom: -160px; width: 460px; height: 460px; border-radius: 50%; background: radial-gradient(circle, rgba(88,86,214,.18), rgba(88,86,214,0) 70%)"></div>
+<div class="rv" style="position: relative; flex: 1 1 340px; min-width: 0">
+<p class="eyebrow">Plans</p>
+<h2 class="h2" style="margin: 0 0 18px">Free to start. Premium when you're ready.</h2>
+<p style="margin: 0 0 30px; font-size: 17px; line-height: 1.6; color: #4A4966; max-width: 460px">Everything you need to track a month is free. Premium opens up your full history and deeper insights, with a 2-week free trial on monthly or yearly plans. Cancel anytime in your App Store settings.</p>
+<a class="btn" href="https://apps.apple.com/app/id6841328059" style="display: inline-flex; align-items: center; gap: 10px; background: #5856D6; color: #FFFFFF; padding: 16px 26px; border-radius: 16px; font-weight: 600; font-size: 16px">Get Monthwise for iPhone</a>
+<p style="margin: 14px 0 0; font-size: 13px; color: #6B6A85">Requires iOS 26 or later.</p>
 </div>
+<div class="rv" style="position: relative; flex: 1 1 480px; min-width: 0; background: #FFFFFF; border-radius: 22px; padding: 28px 28px 14px; box-shadow: 0 24px 60px -30px rgba(60,58,170,.35)">
+<table class="cmp" aria-label="Free and Premium compared">
+<thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col" style="color: #5856D6">Premium</th></tr></thead>
+<tbody>
+<tr><td>Expenses, income and budget</td><td><span class="tick" aria-label="Included">✓</span></td><td><span class="tick p" aria-label="Included">✓</span></td></tr>
+<tr><td>Pace and month-end forecast</td><td><span class="tick" aria-label="Included">✓</span></td><td><span class="tick p" aria-label="Included">✓</span></td></tr>
+<tr><td>Upcoming payments</td><td><span class="tick" aria-label="Included">✓</span></td><td><span class="tick p" aria-label="Included">✓</span></td></tr>
+<tr><td>Streaks, reminder and app lock</td><td><span class="tick" aria-label="Included">✓</span></td><td><span class="tick p" aria-label="Included">✓</span></td></tr>
+<tr><td>Backup and restore</td><td><span class="tick" aria-label="Included">✓</span></td><td><span class="tick p" aria-label="Included">✓</span></td></tr>
+<tr><td>History and search</td><td>This and last month</td><td class="pro">Every month</td></tr>
+<tr><td>Custom categories</td><td>Up to 3</td><td class="pro">Unlimited</td></tr>
+<tr><td>Deeper insights and comparisons</td><td class="no" aria-label="Not included">—</td><td><span class="tick p" aria-label="Included">✓</span></td></tr>
+<tr><td>Budget history</td><td class="no" aria-label="Not included">—</td><td><span class="tick p" aria-label="Included">✓</span></td></tr>
+<tr><td>CSV export</td><td class="no" aria-label="Not included">—</td><td><span class="tick p" aria-label="Included">✓</span></td></tr>
+</tbody>
+</table>
 </div>
 </section>
 
-<section id="premium" style="max-width: 1200px; margin: 0 auto; padding: 120px 24px 60px">
-<div class="mw-rv" style="text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center; margin-bottom: 56px">
-<h2 style="margin: 0; font-weight: 800; font-size: clamp(38px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.045em">Free to start.<br>Premium when you want more.</h2>
-<p style="margin: 0; font-size: 18px; color: #4A4960">Try Premium free for 2 weeks. Monthly or yearly, priced in your local currency.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto">
-<div class="mw-rv mw-card" style="background: #FFFFFF; border-radius: 32px; padding: 40px; display: flex; flex-direction: column; gap: 20px">
-<div><h3 style="margin: 0; font-size: 26px; font-weight: 800">Free</h3><p style="margin: 6px 0 0; color: #4A4960">Everything you need to start</p></div>
-<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 16px; color: #3A3950"><li>This month and last month</li><li>One monthly budget</li><li>Unlimited upcoming payments</li><li>3 custom categories</li><li>Backup export and restore</li></ul>
-</div>
-<div class="mw-rv mw-card" style="background: #14132B; color: #FFFFFF; border-radius: 32px; padding: 40px; display: flex; flex-direction: column; gap: 20px; position: relative; overflow: hidden">
-<div aria-hidden="true" style="position: absolute; width: 300px; height: 300px; border-radius: 50%; background: #5856D6; opacity: .6; filter: blur(80px); right: -80px; top: -100px"></div>
-<div style="position: relative"><h3 style="margin: 0; font-size: 26px; font-weight: 800">Premium</h3><p style="margin: 6px 0 0; color: #C9C7FF">Monthly or yearly · 2-week free trial</p></div>
-<ul style="position: relative; margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 16px"><li>Your full spending history</li><li>Unlimited custom categories</li><li>CSV export for spreadsheets</li><li>Everything in Free</li></ul>
-</div>
-</div>
-</section>
+</main>
 
-<section style="padding: 60px 24px 100px">
-<div class="mw-rv" style="max-width: 1200px; margin: 0 auto; background: #5856D6; color: #FFFFFF; border-radius: 40px; padding: 96px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 28px; position: relative; overflow: hidden">
-<div aria-hidden="true" style="position: absolute; width: 600px; height: 600px; border-radius: 50%; background: #FFC2D9; opacity: .35; filter: blur(120px); left: -200px; bottom: -300px"></div>
-<h2 style="position: relative; margin: 0; font-weight: 800; font-size: clamp(36px, 5vw, 68px); line-height: 1; letter-spacing: -0.045em; max-width: 820px">Make this the month you know where it all went.</h2>
-<a class="mw-btn" href="https://apps.apple.com/app/id6841328059" style="position: relative; display: inline-flex; align-items: center; gap: 12px; background: #FFFFFF; color: #14132B; text-decoration: none; padding: 14px 26px; border-radius: 16px; min-height: 44px; box-sizing: border-box">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14132B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>
-<span style="display: flex; flex-direction: column; line-height: 1.15; text-align: left"><span style="font-size: 12px; opacity: .7">Download on the</span><span style="font-size: 19px; font-weight: 700">App Store</span></span>
-</a>
+<!-- Footer -->
+<footer style="border-top: 1px solid rgba(21,20,43,.08); background: #FFFFFF">
+<div class="wrap" style="padding-top: 40px; padding-bottom: 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; font-size: 14px; color: #6B6A85">
+<div style="display: flex; align-items: center; gap: 10px"><img src="images/app-icon.png" alt="" style="width: 28px; height: 28px; border-radius: 7px"><span class="h" style="font-weight: 800; color: #15142B">Monthwise</span><span>© 2026</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<a href="privacy.html" style="color: #4A4966">Privacy Policy</a>
+<a href="terms.html" style="color: #4A4966">Terms &amp; Conditions</a>
+<a href="support.html" style="color: #4A4966">Support</a>
+<a href="mailto:monthwise.support@gmail.com" style="color: #4A4966">monthwise.support@gmail.com</a>
 </div>
-</section>
-
-<footer style="max-width: 1200px; margin: 0 auto; padding: 0 24px 48px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; font-size: 15px; color: #4A4960">
-<p style="margin: 0">© 2026 Monthwise. Made for iPhone.</p>
-<nav class="mw-nav" aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 26px"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="support.html">Support</a></nav>
+</div>
 </footer>
-
 </div>
 </body>
 </html>
